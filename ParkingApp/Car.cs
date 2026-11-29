@@ -4,11 +4,13 @@ namespace ParkingApp
     {
         private string plate;
         private string owner;
+        private string color;   // חדש
 
-        public Car(string plate, string owner)
+        public Car(string plate, string owner, string color)   // נוסף color
         {
             this.plate = plate;
             this.owner = owner;
+            this.color = color;   // חדש
         }
 
         public string GetPlate()
@@ -29,6 +31,16 @@ namespace ParkingApp
         public void SetOwner(string owner)
         {
             this.owner = owner;
+        }
+
+        public string GetColor()   // חדש
+        {
+            return color;
+        }
+
+        public void SetColor(string color)   // חדש
+        {
+            this.color = color;
         }
     }
 }
