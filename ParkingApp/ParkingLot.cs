@@ -105,8 +105,8 @@ namespace ParkingApp
 
         public int CalculateFee(int minutes)
         {
-            int hours = minutes / 60;
-            return hours * hourlyRate;
+            double hours = (double)minutes / 60;
+            return (int)Math.Ceiling(hours) * hourlyRate;
         }
     }
 }
