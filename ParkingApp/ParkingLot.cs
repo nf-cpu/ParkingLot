@@ -59,7 +59,7 @@ namespace ParkingApp
         // Returns the spot number, or -1 when the lot is full.
         public int ParkCar(string plate, string owner)
         {
-            for (int index = 0; index < spots.Length - 1; index++)
+            for (int index = 0; index < spots.Length ; index++)
             {
                 if (spots[index] == null)
                 {
@@ -96,6 +96,12 @@ namespace ParkingApp
             }
 
             Car car = spots[index];
+            if(car == null)
+            {
+                Console.WriteLine("not exist car in this place");
+                return -1;
+            }
+              
             Console.WriteLine("Car " + car.GetPlate() + " is leaving spot " + spotNumber + ".");
 
             int fee = CalculateFee(minutes);
@@ -105,8 +111,11 @@ namespace ParkingApp
 
         public int CalculateFee(int minutes)
         {
-            int hours = minutes / 60;
-            return hours * hourlyRate;
+            int fee = (minutes / 60)* hourlyRate;
+            if (minutes % 60 != 0)
+                return fee + hourlyRate;
+            else
+                return fee; 
         }
     }
 }
