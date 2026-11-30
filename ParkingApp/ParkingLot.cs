@@ -96,6 +96,10 @@ namespace ParkingApp
             }
 
             Car car = spots[index];
+            if (car == null)
+            {
+                return -1;
+            }
             Console.WriteLine("Car " + car.GetPlate() + " is leaving spot " + spotNumber + ".");
 
             int fee = CalculateFee(minutes);
@@ -108,5 +112,6 @@ namespace ParkingApp
             int hours = (minutes + 59) / 60;
             return hours * hourlyRate;
         }
+
     }
 }
